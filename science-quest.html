@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Science Quest - Grade 4</title>
+<meta name="claude:search" content="A Grade 4 science revision game in seven short missions with picture cards, Arabic hints, quick questions, spelling tiles and a final practice exam. It covers habitats, adaptation, insects, plants, light, sound and forces.">
+<style>
+:root{--bg:#eef6ff;--card:#fff;--ink:#17233c;--soft:#5b6785;--line:#d5e1f5;--pri:#5b3df5;--ok:#0f8a4b;--okbg:#dcf7e8;--no:#c2410c;--nobg:#ffead9;--sun:#ffc533}
+@media(prefers-color-scheme:dark){:root{--bg:#10152a;--card:#1b2340;--ink:#eef2ff;--soft:#aab4d6;--line:#323d66;--pri:#8f7bff;--ok:#4ade94;--okbg:#123a29;--no:#ffa36b;--nobg:#42261a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 Verdana,"Trebuchet MS",sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:1.7rem;margin:.3em 0}h2{font-size:1.3rem;margin:.2em 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;margin:12px 0}
+.big{font-size:3.4rem;text-align:center;line-height:1.2}
+.center{text-align:center}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 16px;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.go{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:bold;width:100%;margin-top:10px}
+.opt{display:block;width:100%;text-align:left;margin:10px 0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no)}
+.fb{border-radius:16px;padding:12px 16px;margin-top:10px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.top button{padding:6px 12px;font-size:.85rem}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--sun)}
+.world{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:10px 0}
+.world b{display:block}.world small{color:var(--soft)}
+.world span{font-size:2.2rem}
+.ar{direction:rtl;text-align:right;color:var(--soft);border-top:2px dashed var(--line);margin-top:12px;padding-top:8px}
+.trick{background:var(--sun);color:#17233c;border-radius:14px;padding:10px 14px;font-weight:bold}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.tiles button{min-width:50px}
+.slot{font-size:1.6rem;letter-spacing:.12em;text-align:center;font-weight:bold;word-break:break-all}
+svg{width:100%;height:auto;max-height:250px;display:block;margin:8px auto}
+svg text{fill:var(--ink);font:bold 15px Verdana,sans-serif}
+li{margin:.25em 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.pop{animation:pop .35s}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const FIG={
+insect:`<svg viewBox="0 0 320 190" role="img" aria-label="Insect body parts"><g stroke="var(--ink)" stroke-width="3" fill="none"><path d="M125 100l-20 45m35-45v55m20-55l20 45M125 80L105 40m35 40v-48m20 48l20-40M70 75L45 40m30 33L70 35"/></g><ellipse cx="85" cy="90" rx="25" ry="23" fill="#f59e0b"/><ellipse cx="142" cy="90" rx="34" ry="24" fill="#8b5cf6"/><ellipse cx="222" cy="90" rx="52" ry="30" fill="#10b981"/><text x="30" y="180">Head</text><text x="115" y="180">Thorax</text><text x="200" y="180">Abdomen</text><text x="8" y="28">Antennae</text></svg>`,
+cycle:`<svg viewBox="0 0 320 230" role="img" aria-label="Butterfly life cycle"><g font-size="40"><text x="138" y="50" style="font-size:40px">🥚</text><text x="245" y="125" style="font-size:40px">🐛</text><text x="140" y="195" style="font-size:40px">🛌</text><text x="30" y="125" style="font-size:40px">🦋</text></g><text x="135" y="68">1 Egg</text><text x="220" y="148">2 Larva</text><text x="120" y="220">3 Pupa</text><text x="10" y="148">4 Butterfly</text><text x="210" y="60">➜</text><text x="230" y="195">⬋</text><text x="70" y="195">⬉</text><text x="80" y="60">➚</text></svg>`,
+plant:`<svg viewBox="0 0 320 240" role="img" aria-label="Plant: 1 leaf, 2 stem, 3 roots"><rect y="160" width="320" height="80" fill="#a16207" opacity=".3"/><path d="M160 160V45" stroke="#15803d" stroke-width="10"/><g fill="#22c55e"><ellipse cx="125" cy="70" rx="34" ry="17"/><ellipse cx="195" cy="95" rx="34" ry="17"/></g><g stroke="#a16207" stroke-width="5" fill="none"><path d="M160 160v60M160 170l-40 35M160 175l42 35"/></g><text x="20" y="62">1 Leaf</text><text x="185" y="140">2 Stem</text><text x="215" y="200">3 Roots</text></svg>`,
+shadow:`<svg viewBox="0 0 320 150" role="img" aria-label="Sun, object and shadow in a straight line"><circle cx="40" cy="40" r="24" fill="#ffc533"/><path d="M60 50L250 130" stroke="#ffc533" stroke-width="3" stroke-dasharray="8"/><rect x="150" y="60" width="18" height="70" fill="#5b3df5"/><rect x="168" y="124" width="100" height="10" fill="var(--ink)" opacity=".55"/><text x="18" y="88">Sun</text><text x="125" y="50">Object</text><text x="190" y="110">Shadow</text></svg>`,
+mirror:`<svg viewBox="0 0 320 140" role="img" aria-label="Regular and irregular reflection"><path d="M10 100H140" stroke="#38bdf8" stroke-width="8"/><path d="M180 100l15-8 15 9 15-10 15 10 15-9 15 8 15-6 15 6" stroke="#a16207" stroke-width="6" fill="none"/><g stroke="#f59e0b" stroke-width="3" fill="none"><path d="M20 30l30 66 30-66M55 30l30 66 30-66M200 30l30 62-40-40M240 30l25 62 30-55M262 30l15 62-22-70"/></g><text x="35" y="128">Mirror</text><text x="210" y="128">Rough</text></svg>`,
+thermo:`<svg viewBox="0 0 320 150" role="img" aria-label="Thermometer and its bulb"><rect x="70" y="60" width="190" height="26" rx="13" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><rect x="75" y="69" width="110" height="8" fill="#dc2626"/><circle cx="62" cy="73" r="23" fill="#dc2626"/><text x="40" y="128">Bulb</text><text x="130" y="40">Thermometer</text></svg>`,
+boats:`<svg viewBox="0 0 320 160" role="img" aria-label="Boat A has a large sail, boat B a small sail"><g fill="#f59e0b"><path d="M80 15v95H20z"/><path d="M240 65v45h-30z"/></g><path d="M20 115h120l-20 20H40zM180 115h120l-20 20h-80z" fill="#a16207"/><text x="35" y="155">Boat A</text><text x="200" y="155">Boat B</text></svg>`
+};
+// cards: [emoji, title, lines, trick, arabic, figure]
+// q: ["m",question,[right,...wrong],why] | ["t",statement,true/false,why]
+const W=[
+{e:"🏡",n:"Living Things & Homes",ar:"الكائنات الحية وبيئاتها",
+cards:[
+["🌱","Living or not?",["Living things <b>feed, breathe (respiration), grow and reproduce</b>.","A rock does none of these. It is NOT living."],"Living = Feed, Breathe, Grow, Babies","الكائن الحي يتغذى ويتنفس وينمو ويتكاثر. الصخرة ليست كائناً حياً."],
+["🏠","Habitat",["The <b>place where a living thing lives</b> and finds what it needs.","<b>Classification</b> = putting living things that are alike into groups."],"Habitat = Home","الموطن هو المكان الذي يعيش فيه الكائن. التصنيف هو وضع المتشابهين في مجموعات."],
+["🏜️","Two homes",["<b>Desert:</b> very little water, dry sandy soil. Fennec fox, jerboa, camel, scorpion, sand cat, acacia.","<b>Nile banks:</b> lots of water, moist clay soil. Frog, duck, lotus, papyrus."],"Frog & papyrus love WATER","الصحراء جافة ورملية. ضفاف النيل بها ماء كثير وتربة طينية."],
+["🔍","Be a scientist",["Look closely: you notice <b>shape and size</b> (and color).","A <b>magnifying glass</b> shows tiny details.","Draw with <b>thin, clear lines</b>.","Explore a habitat: <b>observe</b>, check water, soil, light, temperature, then <b>write or draw</b>."],"Look, check, record","نلاحظ الشكل والحجم، ونرسم بخطوط رفيعة واضحة."]],
+q:[
+["m","The place where a living thing lives and finds its needs is its…",["Habitat","Molting","Shadow","Bud"],"Habitat = home."],
+["t","Rocks are living organisms.",false,"Rocks don't feed, breathe, grow or reproduce."],
+["m","Which animal lives on the Nile banks?",["Frog","Jerboa","Fennec fox","Camel"],"Frogs need water."],
+["m","Which plant grows in swamps and along the Nile?",["Papyrus","Acacia","Colocynth","Date palm"],"Papyrus loves water."],
+["m","The sand cat lives in…",["deserts","swamps","rivers"],"Sand cat = sand = desert."],
+["t","A camel is larger in size than an ant.",true,"Yes, much larger!"],
+["m","Looking closely at a living thing, you can notice…",["its shape and size","its age only","its weight only"],"Your eyes see shape and size."],
+["m","On an observation card we draw with lines that are…",["thin and clear","thick and shaded","dashed only"],"Thin and clear."],
+["t","A butterfly and an eagle can be in the same group because both have wings.",true,"We can group living things by one shared feature: wings. (Ask your teacher about this one.)"]],
+w:[["What are the characteristics of living things?","Feeding, respiration, growth and reproduction."],["What is meant by classification?","Grouping living organisms that share similar characteristics."],["Compare the Nile banks and the desert (water and soil).","Nile banks: plenty of water, moist clay soil. Desert: very little water, dry sandy soil."],["What are the steps for exploring a habitat?","Observe the living thing, record the water, soil, light and temperature, then take notes or draw."]],
+words:[["HABITAT","The home of a living thing"],["PAPYRUS","A Nile plant"]]},
+{e:"🦊",n:"Desert Superpowers",ar:"التكيف في الصحراء",
+cards:[
+["🦸","Adaptation",["A change in a <b>body part or behavior</b> that helps a living thing <b>survive</b> where it lives."],"Adaptation = survival superpower","التكيف: تغير في الجسم أو السلوك يساعد الكائن على البقاء."],
+["🦊","Animal powers",["<b>Fennec fox:</b> big ears lose heat and hear well. <b>Fur</b> under its feet protects from hot sand.","<b>Jerboa:</b> long back legs to jump on sand.","<b>Scorpion:</b> hides under rocks or in burrows.","<b>Lizard:</b> can live in hot, dry places."],"Big ears = cool + hear","أذنا ثعلب الفنك كبيرة ليبرد جسمه ويسمع جيداً."],
+["💧","No water? No problem",["They get <b>water from their food</b>.","They hide in cool <b>burrows</b> in the hot day.","<b>Acacia tree:</b> long (deep) roots reach water underground."],"Eat water, hide cool","تحصل على الماء من الطعام وتختبئ في الجحور."],
+["🐦","Who lives where and why",["<b>Birds</b> near trees: nests, safety, food.","<b>Locusts</b> in grass: food and hiding from enemies.","<b>Dung beetles:</b> deserts, grasslands and farms.","<b>Sunny</b> places are drier. <b>Shady</b> places are more humid."],"Sun dries, shade stays wet","الأماكن المشمسة أقل رطوبة من الظليلة."],
+["🌡️","Temperature",["A <b>thermometer</b> measures temperature. The swollen part with red liquid is the <b>bulb</b>.","For ground temperature, the bulb <b>touches</b> the ground.","An <b>infrared</b> thermometer measures without touching."],"Bulb = the red ball","الترمومتر يقيس درجة الحرارة، والجزء المنتفخ هو المستودع.","thermo"]],
+q:[
+["m","A change in body or behavior that helps survival is…",["Adaptation","Classification","Vibration","Molting"],"Adaptation."],
+["m","A jerboa's long back legs help it…",["jump over the sand","make food","keep water"],"Long legs = jump."],
+["m","What protects the fennec fox's feet from hot sand?",["Fur","Scales","Feathers"],"Fur, like socks."],
+["m","The acacia tree has ___ roots to reach water.",["long (deep)","short","flat"],"Deep water needs long roots."],
+["t","Lizards can live in hot, dry deserts.",true,"They are adapted."],
+["t","Sunny places are more humid than shady places.",false,"Sunny places are LESS humid (drier)."],
+["t","Dung beetles live in deserts, grasslands and farm land.",true,"All three."],
+["m","Which tool measures temperature?",["Thermometer","Ruler","Sundial","Magnifying glass"],"Thermo = heat."],
+["t","An infrared thermometer measures ground temperature without touching.",true,"Yes, no touching."],
+["m","Locusts usually live in…",["grass","water","snow"],"Grass gives food and hiding."]],
+w:[["Two ways desert animals deal with little water?","They get water from their food, and hide in cool burrows during the day."],["Give a reason: the fennec fox has large ears.","To lose heat (cool its body) and to hear prey and enemies."],["Give a reason: desert animals need special ways to get water.","Because water is very scarce in the desert."],["Give a reason: some birds live near trees.","To build nests, find protection and get food."]],
+words:[["BURROW","A cool hole under the ground"],["FENNEC","The fox with big ears"]]},
+{e:"🦋",n:"Bugs & Butterflies",ar:"الحشرات والعنكبوت",
+cards:[
+["🐝","Insects",["<b>3</b> body parts: head, thorax, abdomen.","<b>6 legs</b>, joined to the <b>thorax</b>.","A pair of <b>antennae</b> on the head.","A butterfly has <b>4 wings</b>. Bee and dung beetle are insects too."],"Insect: 3 parts, 6 legs","الحشرة: ٣ أجزاء و٦ أرجل تتصل بالصدر.","insect"],
+["🕷️","Spider is NOT an insect",["<b>2</b> body parts.","<b>8 legs</b>."],"Spider: 2 parts, 8 legs","العنكبوت ليس حشرة: جزآن و٨ أرجل."],
+["🔄","Life cycle",["<b>Egg → Larva → Pupa → Adult</b>.","Eggs go <b>under leaves</b>: safe, and food is ready for the babies.","Only the <b>adult</b> lays eggs.","Wings spread out a short time after leaving the pupa."],"E L P A: Eggs Love Pretty Animals","بيضة ثم يرقة ثم عذراء ثم حشرة كاملة.","cycle"],
+["🐛","Hungry caterpillar",["The <b>larva</b> eats lots of leaves and grows fast.","It takes off its old skin: <b>molting</b>, many times.","The <b>pupa</b> does NOT eat. Inside it, the larva changes into an adult."],"Eat, grow, change clothes","اليرقة تأكل كثيراً وتنسلخ. العذراء لا تأكل."]],
+q:[
+["m","How many legs does a spider have?",["8","4","6","10"],"Spider = 8."],
+["m","How many legs does a bee have?",["6","4","8","10"],"Insect = 6."],
+["t","A spider belongs to the insects group.",false,"8 legs and 2 parts: not an insect."],
+["m","An adult butterfly's body has…",["three parts","two parts","one part","four parts"],"Head, thorax, abdomen."],
+["m","The legs of an insect are attached to the…",["thorax","abdomen","head"],"Thorax = legs."],
+["m","What comes after the egg?",["Larva (caterpillar)","Adult","Pupa","Fruit"],"Egg then larva."],
+["m","When a larva sheds its old skin, it is called…",["molting","germination","respiration"],"Molting."],
+["t","The pupa eats plant leaves.",false,"The pupa does not eat."],
+["m","Which two are insects?",["Bee and dung beetle","Fish and snake","Spider and fish"],"Both have 6 legs and 3 parts."],
+["m","Which group has NO legs?",["Fish and snake","Bee and dung beetle","Camel and fox"],"Fish and snakes have no legs."],
+["m","The stage where the larva turns into an adult is the…",["pupa","egg","seed"],"Pupa (chrysalis)."]],
+w:[["Give a reason: a spider is not an insect.","Its body has two parts and it has 8 legs, not three parts and 6 legs."],["Give a reason: butterflies lay eggs under leaves.","To protect them from predators, and so the larvae find food right after hatching."],["Give a reason: the larva molts several times.","Because its body grows but its old skin cannot stretch."],["What happens if the larva eats a lot of food?","It grows quickly and molts several times."],["Two features of a butterfly's body?","Three body parts, 6 legs, 4 wings, a pair of antennae. (Write any two.)"]],
+words:[["MOLTING","Shedding old skin"],["ANTENNAE","The two feelers on the head"],["PUPA","The stage before the adult"]]},
+{e:"🌻",n:"Plants & Soil",ar:"النبات والتربة",
+cards:[
+["🌿","3 main parts",["<b>Roots:</b> hold the plant in soil and take in water and food salts (nutrients).","<b>Stem:</b> supports, carries leaves and flowers, moves water.","<b>Leaves:</b> make food. Broad and flat to catch the most sunlight."],"Roots drink, stem carries, leaves cook","الجذر يثبت ويمتص، الساق تدعم وتنقل، الورقة تصنع الغذاء.","plant"],
+["🌸","Flower to seed",["A <b>bud</b> grows into a <b>flower</b>.","The swollen bottom of the flower becomes a <b>fruit</b>.","Seeds form <b>inside</b> the fruit. A mango has <b>one</b> seed."],"Bud → Flower → Fruit → Seeds","البرعم يصير زهرة ثم ثمرة بداخلها البذور."],
+["🫘","Seeds",["Most plants start from <b>seeds</b>. Seeds differ in <b>shape, size, color</b>.","Chickpea: round. Sunflower: flat and pointed.","First leaves = <b>seed leaves (cotyledons)</b>. True leaves come later.","Fava beans: plant in <b>October and November</b>. Each plant has its own time.","Balsam and sunflower are alike: roots, stem, leaves, grow from seeds."],"First leaves = seed leaves","أول أوراق تظهر هي الأوراق الفلقية."],
+["🪴","Planting & measuring",["<b>Prepare soil → dig holes → put seeds → cover → water.</b>","No water = the seed will not grow.","Measure height with a <b>ruler</b> from the <b>soil surface</b> to the <b>top</b>."],"Start at the soil, not under it","نقيس طول النبات من سطح التربة إلى أعلى قمة."],
+["🟫","Two soils",["<b>Sandy:</b> rough, BIG spaces, water passes fast, dries fast.","<b>Clay (Nile silt):</b> small spaces, keeps water and nutrients, good for farming."],"Sand = fast. Clay = keeps","الرملية تمرر الماء بسرعة، والطينية تحتفظ به."]],
+q:[
+["m","Which part holds the plant in the soil and takes in water?",["Roots","Leaves","Stem","Flower"],"Roots."],
+["m","Which part carries the leaves and flowers?",["Stem","Root","Seed","Fruit"],"Stem."],
+["m","Which part makes the plant's food?",["Leaves","Roots","Seed"],"Leaves."],
+["t","Leaves take in water straight from the soil.",false,"Roots do that."],
+["m","The swollen lower part of the flower becomes a…",["fruit","root","leaf","stem"],"Fruit."],
+["t","New seeds form outside the fruit.",false,"Inside the fruit."],
+["m","A small part that grows into a flower is a…",["bud","bulb","burrow"],"Bud."],
+["m","First leaves after germination are…",["seed leaves (cotyledons)","true leaves","spines"],"Cotyledons."],
+["m","Which soil keeps water?",["Clay","Sandy"],"Clay keeps."],
+["t","Sandy soil dries faster than clay soil.",true,"Water runs through sand."],
+["m","Spaces between sandy soil particles are…",["larger","smaller","absent"],"Big spaces."],
+["t","One planting time is good for all seeds.",false,"Each plant has its own season."],
+["m","Fava beans are best planted in…",["October and November","June and July","May and June"],"Oct & Nov."]],
+w:[["What is the function of the stem?","It supports the plant, carries leaves and flowers, and moves water and nutrients."],["What is the function of the roots? (part 3)","They hold the plant in the soil and take in water and nutrients."],["What happens if a plant has no roots?","It is not fixed in the soil, cannot take in water, wilts and dies."],["What happens if the stem is cut?","Water and nutrients cannot reach the leaves, so they wilt and the plant dies."],["Give a reason: clay soil is good for farming.","Because it keeps water and nutrients that plants need."],["What are the steps of planting seeds?","Prepare the soil, dig holes, place seeds, cover them, water them."],["Give a reason: some leaves are broad and flat.","To catch as much sunlight as possible to make food."]],
+words:[["ROOTS","They drink water"],["FRUIT","Seeds are inside it"],["CLAY","Soil that keeps water"]]},
+{e:"💡",n:"Light & Shadows",ar:"الضوء والظل",
+cards:[
+["☀️","Light sources",["<b>Luminous</b> objects make their own light.","<b>Natural:</b> Sun, stars, fireflies.","<b>Artificial:</b> flashlight, electric lamp.","Light travels in <b>straight lines</b>."],"Made by people = artificial","المصادر الطبيعية: الشمس والنجوم. الصناعية: المصباح."],
+["🪞","Reflection",["Light <b>bounces back</b>.","<b>Smooth (mirror):</b> regular, one direction.","<b>Rough (wood, paper):</b> irregular, many directions.","After a mirror, light still goes straight."],"Smooth = one way. Rough = many ways","الانعكاس ارتداد الضوء.","mirror"],
+["👤","Shadow",["A <b>dark area behind an object</b> that blocks light.","Source, object and shadow are on <b>one straight line</b>.","Shadow is <b>opposite</b> to the light. Light on the right → shadow on the left."],"Shadow runs away from light","الظل منطقة مظلمة خلف الجسم، عكس اتجاه الضوء.","shadow"],
+["🕛","Time and direction",["Shadow is <b>shortest at noon</b>.","Sun moves east → west, so shadow moves <b>west → east</b>.","A <b>sundial</b> tells time using the shadow.","A <b>compass</b> shows the four directions. Red needle points <b>north</b>."],"Noon = tiny shadow","أقصر ظل وقت الظهر. إبرة البوصلة الحمراء تشير للشمال."],
+["🔥","Magnifying glass safety",["It gathers sunlight into <b>one point</b>. Paper smokes and <b>burns</b>.","<b>Never</b> look at the Sun through it.","<b>Never</b> aim it at skin or things that burn."],"One point = very hot","لا تنظر للشمس بالعدسة المكبرة أبداً."]],
+q:[
+["m","Which is an artificial light source?",["Electric lamp","Sun","Stars","Moon"],"People make lamps."],
+["m","Light travels in ___ lines.",["straight","zigzag","curved"],"Straight."],
+["m","Objects that give their own light are…",["light sources (luminous)","shadows","mirrors"],"Luminous."],
+["m","On which surface is reflection regular?",["Mirror","Wood","Cardboard","Book"],"Mirror is smooth."],
+["t","A mirror reflects light in different directions.",false,"Only ONE direction."],
+["m","The bouncing back of light is…",["reflection","vibration","germination"],"Reflection."],
+["t","A shadow forms in the same direction as the light source.",false,"Opposite direction."],
+["m","A shadow is shortest at…",["noon","sunrise","sunset","early morning"],"Noon."],
+["m","A sundial helps us know the…",["time","temperature","weight"],"Time, from the shadow."],
+["m","The compass red needle points…",["north","south","east"],"North."],
+["m","A magnifying glass gathers sunlight into…",["one point","a circle line","many sources"],"One point."],
+["t","You should look at the Sun through a magnifying glass.",false,"Never! It harms your eyes."],
+["t","Light source on the right of a book: its shadow goes to the left.",true,"Opposite side."]],
+w:[["Define: shadow.","A dark area formed behind an object that light does not reach."],["Give a reason: the source, object and shadow are on a straight line.","Because light travels in straight lines."],["Give a reason: never look at the Sun with a magnifying glass.","It focuses sunlight into one point and can burn and damage the eyes."],["Give a reason: the sundial tells the time.","Because the shadow's position and length change as the Sun moves."],["What happens if sunlight is focused on paper for a while?","The paper heats up, smokes and burns."],["Two safety rules for a magnifying glass?","Never look at the Sun through it. Never aim it at skin or things that burn."],["What happens when light falls on a mirror?","It reflects regularly in one direction."]],
+words:[["SHADOW","The dark area behind an object"],["SUNDIAL","Tells time with a shadow"],["COMPASS","Shows directions"]]},
+{e:"🔔",n:"Sound",ar:"الصوت",
+cards:[
+["〰️","Vibration",["Sound is made by <b>vibration</b>: fast back-and-forth movement.","Touch your <b>throat</b> while talking: you feel the vocal cords shake.","Stop the vibration = stop the sound (hold a triangle tight)."],"No shake, no sound","الصوت ينتج عن الاهتزاز."],
+["🔊","Loud and soft",["<b>Big</b> vibration = <b>loud</b>.","<b>Small</b> vibration = <b>soft</b>.","Loudness is called <b>sound intensity</b>."],"Big shake = big sound","اهتزاز أكبر يعني صوتاً أعلى."],
+["📞","How sound travels",["Through <b>air</b> to your <b>ear</b>. The air vibrates.","Through <b>solids</b>: metal wire, string.","<b>String telephone:</b> two cups and a string.","<b>Tight</b> string = clear. <b>Loose</b> string = poor."],"Tight is right","يجب أن يكون الخيط مشدوداً لينقل الاهتزاز."]],
+q:[
+["m","The fast, repeated movement that makes sound is…",["vibration","reflection","molting"],"Vibration."],
+["m","Sound travels through air to the…",["ear","eye","nose","hand"],"Ear."],
+["t","Sound can travel through a metal wire.",true,"Sound travels through solids."],
+["t","When a sound source vibrates, the air around it vibrates.",true,"Yes."],
+["m","More vibration means the sound is…",["louder","softer","gone"],"Big shake, big sound."],
+["m","What tells a loud sound from a soft one?",["sound intensity","color","shadow"],"Intensity."],
+["m","In a string telephone, vibrations go from cup to cup through the…",["string","light","soil"],"The string."],
+["m","Speaking loudly, your hand feels vibration on your…",["throat (vocal cords)","knee","hair"],"Vocal cords."]],
+w:[["Give a reason: the string telephone string must be tight.","So vibrations travel easily and clearly from one cup to the other."],["Give a reason: a triangle stops sounding when held tightly.","Because holding it stops the vibration."],["Compare loud and soft sound.","Loud: a large amount of vibration. Soft: a small amount of vibration."],["Compare a tight and a loose string.","Tight: carries vibrations clearly. Loose: carries them poorly."]],
+words:[["VIBRATION","It makes sound"],["THROAT","Feel your vocal cords here"]]},
+{e:"⛵",n:"Forces",ar:"القوى",
+cards:[
+["💪","Force",["A <b>push or a pull</b>.","It can <b>move</b> a still object, <b>stop</b> a moving one, or change its direction or speed."],"Force = push or pull","القوة دفع أو سحب."],
+["🌬️","Wind",["Wind is a <b>pushing</b> force.","<b>Bigger sail</b> = more air caught = goes <b>farther</b>.","<b>Stronger wind</b> = <b>faster and farther</b>."],"Big sail, big push","شراع أكبر ورياح أقوى يعني مسافة أطول.","boats"],
+["➰","Rubber band",["<b>Elasticity:</b> it returns to its shape.","The force when it returns is <b>elastic force</b>.","<b>Stretch more</b> or use <b>more bands</b> = MORE force."],"More stretch, more go","كلما زاد الشد زادت القوة."],
+["🗿","Moving statues",["Ancient Egyptians used a <b>sledge</b>.","Many people pulling the <b>same way</b>: forces <b>add up</b>.","<b>Water on the sand</b> = less friction = easier."],"Together + wet sand = easy","استخدم المصريون القدماء الزلاجة ورشوا الماء لتقليل الاحتكاك."]],
+q:[
+["m","Wind is one of the ___ forces.",["push","gravity","elastic","friction"],"Wind pushes."],
+["m","Same wind: a big-sail boat goes ___ a small-sail boat.",["farther than","less far than","the same as"],"More air caught."],
+["t","A small sail catches more air than a large sail.",false,"The LARGE sail catches more."],
+["m","Stretching a rubber band more makes its force…",["increase","decrease","zero"],"More stretch, more force."],
+["t","More rubber bands (same stretch) make the force zero.",false,"The force increases."],
+["t","A rubber band with elasticity returns to its shape when released.",true,"That is elasticity."],
+["m","Egyptians moved big statues on a…",["sledge","sailboat","compass"],"Sledge."],
+["t","A force can move a still object or stop a moving one.",true,"Yes."],
+["m","The force of a rubber band returning to shape is…",["elastic force","wind force","gravity"],"Elastic force."],
+["m","A suitable force on a still ball may make it…",["move","give light","disappear"],"Force can move it."]],
+w:[["What is meant by force?","A push or a pull that can move, stop, or change the direction or speed of an object."],["What happens when people pull a statue the same way?","Their forces add up, so it is easier to move."],["What happens when water is sprayed on sand in front of a sledge?","Friction gets less, so the sledge is easier to pull."],["Give a reason: a rubber band car goes farther when stretched more.","Because more stretch gives a bigger elastic force."],["Why is the sail important in a sailboat?","It catches the wind, which pushes the boat."]],
+words:[["SLEDGE","It carried big statues"],["FORCE","A push or a pull"],["ELASTICITY","A rubber band returns to shape"]]}
+];
+
+const app=document.getElementById('app');
+let S={stars:{},ar:true,miss:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('sq')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sq',JSON.stringify(S))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=s=>app.querySelector(s);
+let speech='';
+function show(html,say){app.innerHTML=html;speech=say||'';scrollTo(0,0)}
+function speak(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(speech.replace(/<[^>]+>/g,' ').replace(/_{3}/g,' blank ').replace(/→/g,' then '));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function head(p){return `<div class="top"><button id="home">🏠 Map</button>${'speechSynthesis' in window?'<button id="say">🔊 Read to me</button>':''}</div><div class="bar"><i style="width:${p}%"></i></div>`}
+function wire(){$('#home').onclick=home;const s=$('#say');if(s)s.onclick=speak}
+
+function home(){
+ const total=Object.values(S.stars).reduce((a,b)=>a+b,0);
+ show(`<div class="center"><div class="big">🚀</div><h1>Science Quest</h1><p>7 short missions. One at a time. You can do this!</p><h2>⭐ ${total} / 21</h2></div>
+ <div class="bar"><i style="width:${total/21*100}%"></i></div>
+ ${W.map((w,i)=>`<button class="world" data-i="${i}"><span>${w.e}</span><span style="font-size:1rem"><b>${i+1}. ${w.n}</b><small>${'⭐'.repeat(S.stars[i]||0)||'Not played yet'}</small></span></button>`).join('')}
+ <button class="go" id="boss">🏆 Final Exam Practice</button>
+ <button class="opt" id="sheet">📄 Morning review (written answers)</button>
+ <button class="opt" id="lang">${S.ar?'إخفاء الشرح العربي':'إظهار الشرح العربي'}</button>
+ <button class="opt" id="reset">↺ Start again (clear stars)</button>`);
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+ $('#boss').onclick=boss;$('#sheet').onclick=sheet;
+ $('#lang').onclick=()=>{S.ar=!S.ar;save();home()};
+ $('#reset').onclick=()=>{S.stars={};S.miss=[];save();home()};
+}
+function learn(i,k){
+ const w=W[i],[e,t,lines,trick,ar,fig]=w.cards[k],last=k===w.cards.length-1;
+ show(`${head(k/w.cards.length*100)}<div class="card pop"><div class="big">${e}</div><h2 class="center">${t}</h2>${fig?FIG[fig]:''}<ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul><div class="trick">🧠 ${trick}</div>${S.ar?`<div class="ar" lang="ar">${ar}</div>`:''}</div>
+ <button class="go" id="next">${last?'🎮 Play!':'Got it ➜'}</button>${k?'<button class="opt" id="back">⬅ Back</button>':''}`,`${t}. ${lines.join(' ')} ${trick}`);
+ wire();
+ $('#next').onclick=()=>last?play(i):learn(i,k+1);
+ if(k)$('#back').onclick=()=>learn(i,k-1);
+}
+function play(i){
+ const w=W[i];
+ const list=[...mix(w.q).map(q=>({q,w:i})),...mix(w.words).map(x=>({q:['s',x[1],x[0]],w:i})),...mix(w.w).map(x=>({q:['w',x[0],x[1]],w:i}))];
+ run(list,(first,n)=>{
+  const s=first/n>=.85?3:first/n>=.6?2:1;S.stars[i]=Math.max(S.stars[i]||0,s);save();
+  show(`<div class="center card pop"><div class="big">${'⭐'.repeat(s)}</div><h1>Mission complete!</h1><p>${first} of ${n} right on the first try.</p><p class="trick">🤸 Break time: stand up, jump 10 times, drink water.</p></div>
+  ${i<6?'<button class="go" id="n">Next mission ➜</button>':'<button class="go" id="n">🏆 Final Exam Practice</button>'}<button class="opt" id="r">↻ Play this one again</button><button class="opt" id="h">🏠 Map</button>`);
+  $('#n').onclick=()=>i<6?learn(i+1,0):boss();$('#r').onclick=()=>play(i);$('#h').onclick=home;
+ });
+}
+function boss(){
+ const all=W.flatMap((w,i)=>[...w.q.map(q=>({q,w:i})),...w.w.map(x=>({q:['w',x[0],x[1]],w:i}))]);
+ const hard=all.filter(x=>S.miss.includes(x.q[1])),rest=all.filter(x=>!S.miss.includes(x.q[1]));
+ const list=mix([...mix(hard).slice(0,10),...mix(rest)].slice(0,20));
+ run(list,(first,n)=>{
+  show(`<div class="center card pop"><div class="big">🏆</div><h1>${first} / ${n}</h1><p>${first/n>=.75?'Great! You are ready. Sleep well tonight 😴':'Good training! Play again. Your tricky ones come first.'}</p></div><button class="go" id="a">↻ Another practice</button><button class="opt" id="h">🏠 Map</button>`);
+  $('#a').onclick=boss;$('#h').onclick=home;
+ });
+}
+function run(list,done){
+ const n=list.length;let first=0,finished=0,streak=0;const queue=list.map(x=>({...x,tries:0}));
+ function mark(item,ok){
+  const key=item.q[1];
+  if(ok){finished++;streak++;if(!item.tries){first++;S.miss=S.miss.filter(m=>m!==key)}}
+  else{streak=0;item.tries++;if(!S.miss.includes(key))S.miss.push(key);if(item.tries<3)queue.splice(Math.min(3,queue.length),0,item);else finished++}
+  save();
+ }
+ function after(ok,why){
+  const d=document.createElement('div');d.className='fb pop '+(ok?'ok':'no');
+  d.innerHTML=`<b>${ok?(streak>=3?`🔥 ${streak} in a row!`:'✅ Yes!'):'💪 Almost! It will come back.'}</b><br>${why}<button class="go">Next ➜</button>`;
+  app.appendChild(d);d.querySelector('button').onclick=next;d.scrollIntoView({block:'nearest',behavior:'smooth'});
+ }
+ function next(){
+  if(!queue.length)return done(first,n);
+  const item=queue.shift(),[type,text,a,why]=item.q,p=finished/n*100;
+  if(type==='m'||type==='t'){
+   const right=type==='t'?(a?'✔ True':'✘ False'):a[0];
+   const opts=type==='t'?['✔ True','✘ False']:mix(a);
+   show(`${head(p)}<div class="card"><div class="center">${W[item.w].e}</div><h2>${text}</h2></div>${opts.map(o=>`<button class="opt">${o}</button>`).join('')}`,text+'. '+opts.join('. '));
+   wire();
+   const bs=[...app.querySelectorAll('.opt')];
+   bs.forEach((b,j)=>b.onclick=()=>{const ok=opts[j]===right;bs.forEach((x,k)=>{x.disabled=true;if(opts[k]===right)x.classList.add('ok')});if(!ok)b.classList.add('no');mark(item,ok);after(ok,why)});
+  }else if(type==='s'){
+   const letters=mix([...a]);let typed=[],wrong=false;
+   show(`${head(p)}<div class="card"><div class="center">✏️ Build the word</div><h2 class="center">${text}</h2><div class="slot" id="slot"></div></div><div class="tiles">${letters.map(l=>`<button>${l}</button>`).join('')}</div><button class="opt" id="hint">💡 Show me the next letter</button>`,text);
+   wire();
+   const tiles=[...app.querySelectorAll('.tiles button')],draw=()=>$('#slot').textContent=[...a].map((c,j)=>typed[j]||'_').join(' ');
+   draw();
+   const take=b=>{typed.push(b.textContent);b.disabled=true;b.style.opacity=.2;draw();if(typed.length===a.length){$('#hint').remove();mark(item,!wrong);after(!wrong,`<b>${a}</b>`)}};
+   tiles.forEach(b=>b.onclick=()=>{if(b.textContent===a[typed.length])take(b);else{wrong=true;b.classList.add('pop');b.style.background='var(--nobg)';setTimeout(()=>b.style.background='',500)}});
+   $('#hint').onclick=()=>{wrong=true;take(tiles.find(b=>!b.disabled&&b.textContent===a[typed.length]))};
+  }else{
+   show(`${head(p)}<div class="card"><div class="center">🗣️ Say it out loud, then write it on paper</div><h2>${text}</h2></div><button class="go" id="rev">👀 Show the answer</button>`,text);
+   wire();
+   $('#rev').onclick=()=>{$('#rev').outerHTML=`<div class="fb ok pop"><b>${a}</b></div><button class="opt" id="y">😀 I said it right</button><button class="opt" id="no">🔁 Not yet, ask me again</button>`;speech=a;
+    $('#y').onclick=()=>{mark(item,true);next()};
+    // after two tries, move on so the child is never stuck
+    $('#no').onclick=()=>{if(item.tries>=1){finished++;streak=0}else mark(item,false);next()};};
+  }
+ }
+ next();
+}
+function sheet(){
+ show(`${head(100)}<h1>📄 Morning review</h1><p>Tap a mission. Read each question, answer, then check.</p>${W.map(w=>`<details class="card"><summary><b>${w.e} ${w.n}</b></summary>${w.w.map(x=>`<p><b>${x[0]}</b><br>${x[1]}</p>`).join('')}<p class="trick">${w.cards.map(c=>c[3]).join(' • ')}</p></details>`).join('')}`,'Morning review');
+ wire();
+}
+home();
+</script>
+</body>
+</html>
